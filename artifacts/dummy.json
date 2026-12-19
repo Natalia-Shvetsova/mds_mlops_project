@@ -1,0 +1,25 @@
+{
+  "name": "dummy",
+  "f1": 0.0,
+  "matrix": [
+    [
+      291,
+      0
+    ],
+    [
+      84,
+      0
+    ]
+  ],
+  "threshold": 0.55,
+  "cases_correct": 13,
+  "commit": "archive-v1",
+  "python": "3.12.6",
+  "sklearn": "1.9.0",
+  "command": "python pipeline.py evaluate dummy --local",
+  "features": "basic-v1",
+  "data": "4b4209124c023bf2244665c577ff0ac1a17fec843dd97668e468ed07701bea5f",
+  "eval": "2680cdd049cb61d6656d42dd1e77d9cac9da08f8abed7c62d3dd40364fa9d9de",
+  "model_hash": "feb32d092c40e19b10b0ceb2b78f7537b4f45403732fae65ee2f224d18e15f22",
+  "run_id": null
+}

@@ -1,0 +1,19 @@
+id,category,features,expected,prediction
+1,normal,"{'source': 'site', 'segment': 'small', 'price': 72000, 'cost': 60000}",1,1
+2,normal,"{'source': 'partner', 'segment': 'large', 'price': 240000, 'cost': 200000}",1,1
+3,normal,"{'source': 'call', 'segment': 'small', 'price': 300000, 'cost': 250000}",0,0
+4,normal,"{'source': 'site', 'segment': 'large', 'price': 540000, 'cost': 450000}",0,0
+5,normal,"{'source': 'partner', 'segment': 'small', 'price': 72000, 'cost': 60000}",1,1
+6,normal,"{'source': 'call', 'segment': 'large', 'price': 240000, 'cost': 200000}",1,1
+7,normal,"{'source': 'site', 'segment': 'small', 'price': 300000, 'cost': 250000}",0,0
+8,normal,"{'source': 'partner', 'segment': 'large', 'price': 540000, 'cost': 450000}",0,0
+9,normal,"{'source': 'call', 'segment': 'small', 'price': 90000, 'cost': 60000}",0,0
+10,normal,"{'source': 'site', 'segment': 'large', 'price': 300000, 'cost': 200000}",0,0
+11,normal,"{'source': 'partner', 'segment': 'small', 'price': 375000, 'cost': 250000}",0,0
+12,normal,"{'source': 'call', 'segment': 'large', 'price': 675000, 'cost': 450000}",0,0
+13,normal,"{'source': 'site', 'segment': 'small', 'price': 90000, 'cost': 60000}",0,0
+14,normal,"{'source': 'partner', 'segment': 'large', 'price': 300000, 'cost': 200000}",0,0
+15,normal,"{'source': 'call', 'segment': 'small', 'price': 375000, 'cost': 250000}",0,0
+16,normal,"{'source': 'site', 'segment': 'large', 'price': 675000, 'cost': 450000}",0,0
+17,boundary,"{'source': 'site', 'segment': 'small', 'price': 180000, 'cost': 150000}",1,0
+18,boundary,"{'source': 'call', 'segment': 'large', 'price': 480001, 'cost': 400000}",0,0

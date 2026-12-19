@@ -1,0 +1,25 @@
+{
+  "name": "forest",
+  "f1": 0.6506024096385542,
+  "matrix": [
+    [
+      263,
+      28
+    ],
+    [
+      30,
+      54
+    ]
+  ],
+  "threshold": 0.55,
+  "cases_correct": 17,
+  "commit": "archive-v1",
+  "python": "3.12.6",
+  "sklearn": "1.9.0",
+  "command": "python pipeline.py all forest",
+  "features": "ratio-v2",
+  "data": "4b4209124c023bf2244665c577ff0ac1a17fec843dd97668e468ed07701bea5f",
+  "eval": "2680cdd049cb61d6656d42dd1e77d9cac9da08f8abed7c62d3dd40364fa9d9de",
+  "model_hash": "2b26c019aff7e395ff0a5b3dd8da5a9929d4da71d4e2dfd1e64d0b8846f0b8e1",
+  "run_id": "ac1b526b261e4b8297188a6b08a7911d"
+}

@@ -1,0 +1,2 @@
+CONTAINER ID   IMAGE       COMMAND                  CREATED              STATUS              PORTS                      NAMES
+14dfae0a66ae   orders:v1   "uvicorn api:app --hтАж"   About a minute ago   Up About a minute   127.0.0.1:8000->8000/tcp   orders-api

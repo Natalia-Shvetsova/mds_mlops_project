@@ -1,0 +1,6 @@
+INFO:     172.17.0.1:42660 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:42668 - "GET /version HTTP/1.1" 200 OK
+INFO:     172.17.0.1:42682 - "POST /predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:54184 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:54192 - "GET /version HTTP/1.1" 200 OK
+INFO:     172.17.0.1:54204 - "POST /predict HTTP/1.1" 200 OK

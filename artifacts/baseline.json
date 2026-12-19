@@ -1,0 +1,25 @@
+{
+  "name": "baseline",
+  "f1": 0.5555555555555556,
+  "matrix": [
+    [
+      206,
+      85
+    ],
+    [
+      19,
+      65
+    ]
+  ],
+  "threshold": 0.55,
+  "cases_correct": 12,
+  "commit": "archive-v1",
+  "python": "3.12.6",
+  "sklearn": "1.9.0",
+  "command": "python pipeline.py all baseline",
+  "features": "basic-v1",
+  "data": "4b4209124c023bf2244665c577ff0ac1a17fec843dd97668e468ed07701bea5f",
+  "eval": "2680cdd049cb61d6656d42dd1e77d9cac9da08f8abed7c62d3dd40364fa9d9de",
+  "model_hash": "7e2ebcc1fca654aed947fcd5dbaae0f26a2bf8c413dc2ae48a43e23e2c5f7ce1",
+  "run_id": "9811563189d04bafb8d69feadbdbdfe6"
+}

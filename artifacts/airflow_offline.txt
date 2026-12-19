@@ -1,0 +1,364 @@
+Airflow: local model publication, no separate MLflow registry in Docker
+                         + '.venv/bin/python pipeline.py ' + step + ' "$MODEL" --local',
+Checking libraries from orders:v1...
+1.9.0 2.2.3 2.2.3
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+DB: sqlite:////tmp/orders_airflow.db
+Performing upgrade to the metadata database sqlite:////tmp/orders_airflow.db
+[2026-12-19T20:58:53.597+0000] {migration.py:207} INFO - Context impl SQLiteImpl.
+[2026-12-19T20:58:53.694+0000] {migration.py:210} INFO - Will assume non-transactional DDL.
+[2026-12-19T20:58:53.698+0000] {migration.py:207} INFO - Context impl SQLiteImpl.
+[2026-12-19T20:58:53.699+0000] {migration.py:210} INFO - Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running stamp_revision  -> 5f2621c13b39
+Database migrating done!
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+<Task(BashOperator): prepare>
+    <Task(BashOperator): evaluate>
+        <Task(BashOperator): validate>
+            <Task(BashOperator): publish>
+RUN 1 forest
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+[2026-12-19T20:59:02.921+0000] {dagbag.py:588} INFO - Filling up the DagBag from /tmp/orders/dags
+[2026-12-19T20:59:02.975+0000] {dag.py:4435} INFO - dagrun id: orders
+[2026-12-19T20:59:02.999+0000] {dag.py:4451} INFO - created dagrun <DagRun orders @ 2026-01-01 00:00:00+00:00: manual__2026-01-01T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-19T20:59:03.069+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=prepare map_index=-1
+[2026-12-19T20:59:03.069+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: orders.prepare manual__2026-01-01T00:00:00+00:00 [scheduled]>
+[2026-12-19 20:59:03,866] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-01-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-01T00:00:00+00:00'
+[2026-12-19T20:59:03.866+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-01-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-01T00:00:00+00:00'
+[2026-12-19T20:59:03.880+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-19 20:59:03,930] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19T20:59:03.930+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19 20:59:03,931] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py prepare "$MODEL" --local']
+[2026-12-19T20:59:03.931+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py prepare "$MODEL" --local']
+[2026-12-19 20:59:03,952] {subprocess.py:99} INFO - Output:
+[2026-12-19T20:59:03.952+0000] {subprocess.py:99} INFO - Output:
+[2026-12-19 20:59:06,673] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:06.673+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:06.706+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-19T20:59:06.707+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=orders, task_id=prepare, run_id=manual__2026-01-01T00:00:00+00:00, execution_date=20260101T000000, start_date=, end_date=20261219T205906
+[2026-12-19T20:59:06.738+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=prepare map_index=-1
+[2026-12-19T20:59:06.762+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=evaluate map_index=-1
+[2026-12-19T20:59:06.763+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: orders.evaluate manual__2026-01-01T00:00:00+00:00 [scheduled]>
+[2026-12-19 20:59:06,806] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2026-01-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-01T00:00:00+00:00'
+[2026-12-19T20:59:06.806+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2026-01-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-01T00:00:00+00:00'
+[2026-12-19T20:59:06.807+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-19 20:59:06,808] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19T20:59:06.808+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19 20:59:06,809] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py evaluate "$MODEL" --local']
+[2026-12-19T20:59:06.809+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py evaluate "$MODEL" --local']
+[2026-12-19 20:59:06,828] {subprocess.py:99} INFO - Output:
+[2026-12-19T20:59:06.828+0000] {subprocess.py:99} INFO - Output:
+[2026-12-19 20:59:09,668] {subprocess.py:106} INFO - {'name': 'forest', 'f1': 0.6506024096385542, 'matrix': [[263, 28], [30, 54]], 'threshold': 0.55, 'cases_correct': 17}
+[2026-12-19T20:59:09.668+0000] {subprocess.py:106} INFO - {'name': 'forest', 'f1': 0.6506024096385542, 'matrix': [[263, 28], [30, 54]], 'threshold': 0.55, 'cases_correct': 17}
+[2026-12-19 20:59:09,945] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:09.945+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:09.991+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-19T20:59:09.991+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=orders, task_id=evaluate, run_id=manual__2026-01-01T00:00:00+00:00, execution_date=20260101T000000, start_date=, end_date=20261219T205909
+[2026-12-19T20:59:10.017+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=evaluate map_index=-1
+[2026-12-19T20:59:10.042+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=validate map_index=-1
+[2026-12-19T20:59:10.042+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: orders.validate manual__2026-01-01T00:00:00+00:00 [scheduled]>
+[2026-12-19 20:59:10,081] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-01-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-01T00:00:00+00:00'
+[2026-12-19T20:59:10.081+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-01-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-01T00:00:00+00:00'
+[2026-12-19T20:59:10.082+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-19 20:59:10,083] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19T20:59:10.083+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19 20:59:10,084] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py validate "$MODEL" --local']
+[2026-12-19T20:59:10.084+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py validate "$MODEL" --local']
+[2026-12-19 20:59:10,101] {subprocess.py:99} INFO - Output:
+[2026-12-19T20:59:10.101+0000] {subprocess.py:99} INFO - Output:
+[2026-12-19 20:59:12,703] {subprocess.py:106} INFO - PASS forest
+[2026-12-19T20:59:12.703+0000] {subprocess.py:106} INFO - PASS forest
+[2026-12-19 20:59:12,966] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:12.966+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:13.022+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-19T20:59:13.022+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=orders, task_id=validate, run_id=manual__2026-01-01T00:00:00+00:00, execution_date=20260101T000000, start_date=, end_date=20261219T205913
+[2026-12-19T20:59:13.053+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=validate map_index=-1
+[2026-12-19T20:59:13.077+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=publish map_index=-1
+[2026-12-19T20:59:13.077+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: orders.publish manual__2026-01-01T00:00:00+00:00 [scheduled]>
+[2026-12-19 20:59:13,121] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='publish' AIRFLOW_CTX_EXECUTION_DATE='2026-01-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-01T00:00:00+00:00'
+[2026-12-19T20:59:13.121+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='publish' AIRFLOW_CTX_EXECUTION_DATE='2026-01-01T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-01T00:00:00+00:00'
+[2026-12-19T20:59:13.122+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-19 20:59:13,122] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19T20:59:13.122+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19 20:59:13,123] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py publish "$MODEL" --local']
+[2026-12-19T20:59:13.123+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py publish "$MODEL" --local']
+[2026-12-19 20:59:13,140] {subprocess.py:99} INFO - Output:
+[2026-12-19T20:59:13.140+0000] {subprocess.py:99} INFO - Output:
+[2026-12-19 20:59:15,763] {subprocess.py:106} INFO - PASS forest
+[2026-12-19T20:59:15.763+0000] {subprocess.py:106} INFO - PASS forest
+[2026-12-19 20:59:16,020] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:16.020+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:16.068+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-19T20:59:16.068+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=orders, task_id=publish, run_id=manual__2026-01-01T00:00:00+00:00, execution_date=20260101T000000, start_date=, end_date=20261219T205916
+[2026-12-19T20:59:16.095+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=publish map_index=-1
+[2026-12-19T20:59:16.103+0000] {dagrun.py:854} INFO - Marking run <DagRun orders @ 2026-01-01 00:00:00+00:00: manual__2026-01-01T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-19T20:59:16.104+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=orders, execution_date=2026-01-01 00:00:00+00:00, run_id=manual__2026-01-01T00:00:00+00:00, run_start_date=2026-01-01 00:00:00+00:00, run_end_date=2026-12-19 20:59:16.104657+00:00, run_duration=30488356.104657, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-01-01 00:00:00+00:00, data_interval_end=2026-01-01 00:00:00+00:00, dag_hash=None
+manual__2026-01-01T00:00:00+00:00 success {'evaluate': 'success', 'prepare': 'success', 'publish': 'success', 'validate': 'success'}
+{
+  "name": "forest",
+  "f1": 0.6506024096385542,
+  "matrix": [
+    [
+      263,
+      28
+    ],
+    [
+      30,
+      54
+    ]
+  ],
+  "threshold": 0.55,
+  "cases_correct": 17,
+  "commit": "archive-v1",
+  "python": "3.12.10",
+  "sklearn": "1.9.0",
+  "command": "python pipeline.py evaluate forest --local",
+  "features": "ratio-v2",
+  "data": "4cbaff365bdbea029dbb9213f4a8c2ae664aa4c2666ac312dfa29259c649deba",
+  "eval": "2680cdd049cb61d6656d42dd1e77d9cac9da08f8abed7c62d3dd40364fa9d9de",
+  "model_hash": "a18bd31712b3a0ff73e168604481a2031e61faf8326c1066d2714bed0a0bd826",
+  "run_id": null,
+  "path": "work/forest-a18bd31712b3.joblib"
+}
+RUN 2 dummy
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+[2026-12-19T20:59:20.504+0000] {dagbag.py:588} INFO - Filling up the DagBag from /tmp/orders/dags
+[2026-12-19T20:59:20.541+0000] {dag.py:4435} INFO - dagrun id: orders
+[2026-12-19T20:59:20.558+0000] {dag.py:4451} INFO - created dagrun <DagRun orders @ 2026-01-02 00:00:00+00:00: manual__2026-01-02T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-19T20:59:20.619+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=prepare map_index=-1
+[2026-12-19T20:59:20.620+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: orders.prepare manual__2026-01-02T00:00:00+00:00 [scheduled]>
+[2026-12-19 20:59:21,129] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-01-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-02T00:00:00+00:00'
+[2026-12-19T20:59:21.129+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-01-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-02T00:00:00+00:00'
+[2026-12-19T20:59:21.132+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-19 20:59:21,154] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19T20:59:21.154+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19 20:59:21,154] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py prepare "$MODEL" --local']
+[2026-12-19T20:59:21.154+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py prepare "$MODEL" --local']
+[2026-12-19 20:59:21,174] {subprocess.py:99} INFO - Output:
+[2026-12-19T20:59:21.174+0000] {subprocess.py:99} INFO - Output:
+[2026-12-19 20:59:24,012] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:24.012+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:24.066+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-19T20:59:24.066+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=orders, task_id=prepare, run_id=manual__2026-01-02T00:00:00+00:00, execution_date=20260102T000000, start_date=, end_date=20261219T205924
+[2026-12-19T20:59:24.095+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=prepare map_index=-1
+[2026-12-19T20:59:24.124+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=evaluate map_index=-1
+[2026-12-19T20:59:24.125+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: orders.evaluate manual__2026-01-02T00:00:00+00:00 [scheduled]>
+[2026-12-19 20:59:24,171] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2026-01-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-02T00:00:00+00:00'
+[2026-12-19T20:59:24.171+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2026-01-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-02T00:00:00+00:00'
+[2026-12-19T20:59:24.172+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-19 20:59:24,174] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19T20:59:24.174+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19 20:59:24,175] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py evaluate "$MODEL" --local']
+[2026-12-19T20:59:24.175+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py evaluate "$MODEL" --local']
+[2026-12-19 20:59:24,192] {subprocess.py:99} INFO - Output:
+[2026-12-19T20:59:24.192+0000] {subprocess.py:99} INFO - Output:
+[2026-12-19 20:59:26,783] {subprocess.py:106} INFO - {'name': 'dummy', 'f1': 0.0, 'matrix': [[291, 0], [84, 0]], 'threshold': 0.55, 'cases_correct': 13}
+[2026-12-19T20:59:26.783+0000] {subprocess.py:106} INFO - {'name': 'dummy', 'f1': 0.0, 'matrix': [[291, 0], [84, 0]], 'threshold': 0.55, 'cases_correct': 13}
+[2026-12-19 20:59:27,058] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:27.058+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:27.109+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-19T20:59:27.110+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=orders, task_id=evaluate, run_id=manual__2026-01-02T00:00:00+00:00, execution_date=20260102T000000, start_date=, end_date=20261219T205927
+[2026-12-19T20:59:27.141+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=evaluate map_index=-1
+[2026-12-19T20:59:27.168+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=validate map_index=-1
+[2026-12-19T20:59:27.168+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: orders.validate manual__2026-01-02T00:00:00+00:00 [scheduled]>
+[2026-12-19 20:59:27,227] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-01-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-02T00:00:00+00:00'
+[2026-12-19T20:59:27.227+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-01-02T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-02T00:00:00+00:00'
+[2026-12-19T20:59:27.228+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-19 20:59:27,229] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19T20:59:27.229+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19 20:59:27,231] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py validate "$MODEL" --local']
+[2026-12-19T20:59:27.231+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py validate "$MODEL" --local']
+[2026-12-19 20:59:27,249] {subprocess.py:99} INFO - Output:
+[2026-12-19T20:59:27.249+0000] {subprocess.py:99} INFO - Output:
+[2026-12-19 20:59:29,706] {subprocess.py:106} INFO - BLOCKED: F1 below threshold
+[2026-12-19T20:59:29.706+0000] {subprocess.py:106} INFO - BLOCKED: F1 below threshold
+[2026-12-19 20:59:29,977] {subprocess.py:110} INFO - Command exited with return code 1
+[2026-12-19T20:59:29.977+0000] {subprocess.py:110} INFO - Command exited with return code 1
+[2026-12-19 20:59:29,990] {taskinstance.py:3336} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 776, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 742, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-19T20:59:29.990+0000] {taskinstance.py:3336} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 776, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 742, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-19T20:59:30.002+0000] {taskinstance.py:1242} INFO - Marking task as FAILED. dag_id=orders, task_id=validate, run_id=manual__2026-01-02T00:00:00+00:00, execution_date=20260102T000000, start_date=, end_date=20261219T205930
+[2026-12-19T20:59:30.056+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-19T20:59:30.056+0000] {dag.py:3090} ERROR - Task failed; ti=<TaskInstance: orders.validate manual__2026-01-02T00:00:00+00:00 [failed]>
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dag.py", line 3083, in test
+    _run_task(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/dag.py", line 4400, in _run_task
+    ti._run_raw_task(session=session, raise_on_defer=inline_trigger, mark_success=mark_success)
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/session.py", line 94, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3029, in _run_raw_task
+    return _run_raw_task(
+           ^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 282, in _run_raw_task
+    TaskInstance._execute_task_with_callbacks(
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3184, in _execute_task_with_callbacks
+    result = self._execute_task(context, task_orig)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 3208, in _execute_task
+    return _execute_task(self, context, task_orig)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 776, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/taskinstance.py", line 742, in _execute_callable
+    return ExecutionCallableRunner(
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/utils/operator_helpers.py", line 252, in run
+    return self.func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/models/baseoperator.py", line 424, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/operators/bash.py", line 276, in execute
+    raise AirflowException(
+airflow.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+[2026-12-19T20:59:30.090+0000] {dagrun.py:823} ERROR - Marking run <DagRun orders @ 2026-01-02 00:00:00+00:00: manual__2026-01-02T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> failed
+[2026-12-19T20:59:30.090+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=orders, execution_date=2026-01-02 00:00:00+00:00, run_id=manual__2026-01-02T00:00:00+00:00, run_start_date=2026-01-02 00:00:00+00:00, run_end_date=2026-12-19 20:59:30.090848+00:00, run_duration=30401970.090848, state=failed, external_trigger=False, run_type=manual, data_interval_start=2026-01-02 00:00:00+00:00, data_interval_end=2026-01-02 00:00:00+00:00, dag_hash=None
+DagRun failed
+manual__2026-01-02T00:00:00+00:00 failed {'evaluate': 'success', 'prepare': 'success', 'publish': 'upstream_failed', 'validate': 'failed'}
+BLOCKED: F1 below threshold. Release unchanged.
+RUN 3 forest
+/home/airflow/.local/lib/python3.12/site-packages/airflow/metrics/base_stats_logger.py:22 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+/home/airflow/.local/lib/python3.12/site-packages/airflow/triggers/base.py:27 RemovedInAirflow3Warning: Timer and timing metrics publish in seconds were deprecated. It is enabled by default from Airflow 3 onwards. Enable timer_unit_consistency to publish all the timer and timing metrics in milliseconds.
+[2026-12-19T20:59:34.906+0000] {dagbag.py:588} INFO - Filling up the DagBag from /tmp/orders/dags
+[2026-12-19T20:59:34.950+0000] {dag.py:4435} INFO - dagrun id: orders
+[2026-12-19T20:59:34.965+0000] {dag.py:4451} INFO - created dagrun <DagRun orders @ 2026-01-03 00:00:00+00:00: manual__2026-01-03T00:00:00+00:00, state:running, queued_at: None. externally triggered: False>
+[2026-12-19T20:59:34.999+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=prepare map_index=-1
+[2026-12-19T20:59:35.000+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: orders.prepare manual__2026-01-03T00:00:00+00:00 [scheduled]>
+[2026-12-19 20:59:35,322] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-03T00:00:00+00:00'
+[2026-12-19T20:59:35.322+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='prepare' AIRFLOW_CTX_EXECUTION_DATE='2026-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-03T00:00:00+00:00'
+[2026-12-19T20:59:35.325+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-19 20:59:35,345] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19T20:59:35.345+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19 20:59:35,345] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py prepare "$MODEL" --local']
+[2026-12-19T20:59:35.345+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py prepare "$MODEL" --local']
+[2026-12-19 20:59:35,363] {subprocess.py:99} INFO - Output:
+[2026-12-19T20:59:35.363+0000] {subprocess.py:99} INFO - Output:
+[2026-12-19 20:59:38,075] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:38.075+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:38.127+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-19T20:59:38.127+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=orders, task_id=prepare, run_id=manual__2026-01-03T00:00:00+00:00, execution_date=20260103T000000, start_date=, end_date=20261219T205938
+[2026-12-19T20:59:38.159+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=prepare map_index=-1
+[2026-12-19T20:59:38.201+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=evaluate map_index=-1
+[2026-12-19T20:59:38.201+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: orders.evaluate manual__2026-01-03T00:00:00+00:00 [scheduled]>
+[2026-12-19 20:59:38,249] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2026-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-03T00:00:00+00:00'
+[2026-12-19T20:59:38.249+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='evaluate' AIRFLOW_CTX_EXECUTION_DATE='2026-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-03T00:00:00+00:00'
+[2026-12-19T20:59:38.249+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-19 20:59:38,251] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19T20:59:38.251+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19 20:59:38,253] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py evaluate "$MODEL" --local']
+[2026-12-19T20:59:38.253+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py evaluate "$MODEL" --local']
+[2026-12-19 20:59:38,270] {subprocess.py:99} INFO - Output:
+[2026-12-19T20:59:38.270+0000] {subprocess.py:99} INFO - Output:
+[2026-12-19 20:59:41,304] {subprocess.py:106} INFO - {'name': 'forest', 'f1': 0.6506024096385542, 'matrix': [[263, 28], [30, 54]], 'threshold': 0.55, 'cases_correct': 17}
+[2026-12-19T20:59:41.304+0000] {subprocess.py:106} INFO - {'name': 'forest', 'f1': 0.6506024096385542, 'matrix': [[263, 28], [30, 54]], 'threshold': 0.55, 'cases_correct': 17}
+[2026-12-19 20:59:41,584] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:41.584+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:41.612+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-19T20:59:41.613+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=orders, task_id=evaluate, run_id=manual__2026-01-03T00:00:00+00:00, execution_date=20260103T000000, start_date=, end_date=20261219T205941
+[2026-12-19T20:59:41.641+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=evaluate map_index=-1
+[2026-12-19T20:59:41.666+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=validate map_index=-1
+[2026-12-19T20:59:41.666+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: orders.validate manual__2026-01-03T00:00:00+00:00 [scheduled]>
+[2026-12-19 20:59:41,712] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-03T00:00:00+00:00'
+[2026-12-19T20:59:41.712+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='validate' AIRFLOW_CTX_EXECUTION_DATE='2026-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-03T00:00:00+00:00'
+[2026-12-19T20:59:41.713+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-19 20:59:41,714] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19T20:59:41.714+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19 20:59:41,714] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py validate "$MODEL" --local']
+[2026-12-19T20:59:41.714+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py validate "$MODEL" --local']
+[2026-12-19 20:59:41,731] {subprocess.py:99} INFO - Output:
+[2026-12-19T20:59:41.731+0000] {subprocess.py:99} INFO - Output:
+[2026-12-19 20:59:44,272] {subprocess.py:106} INFO - PASS forest
+[2026-12-19T20:59:44.272+0000] {subprocess.py:106} INFO - PASS forest
+[2026-12-19 20:59:44,552] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:44.552+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:44.601+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-19T20:59:44.603+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=orders, task_id=validate, run_id=manual__2026-01-03T00:00:00+00:00, execution_date=20260103T000000, start_date=, end_date=20261219T205944
+[2026-12-19T20:59:44.630+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=validate map_index=-1
+[2026-12-19T20:59:44.657+0000] {dag.py:4396} INFO - [DAG TEST] starting task_id=publish map_index=-1
+[2026-12-19T20:59:44.657+0000] {dag.py:4399} INFO - [DAG TEST] running task <TaskInstance: orders.publish manual__2026-01-03T00:00:00+00:00 [scheduled]>
+[2026-12-19 20:59:44,705] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='publish' AIRFLOW_CTX_EXECUTION_DATE='2026-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-03T00:00:00+00:00'
+[2026-12-19T20:59:44.705+0000] {taskinstance.py:3157} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='airflow' AIRFLOW_CTX_DAG_ID='orders' AIRFLOW_CTX_TASK_ID='publish' AIRFLOW_CTX_EXECUTION_DATE='2026-01-03T00:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-03T00:00:00+00:00'
+[2026-12-19T20:59:44.706+0000] {taskinstance.py:740} INFO - ::endgroup::
+[2026-12-19 20:59:44,707] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19T20:59:44.707+0000] {subprocess.py:78} INFO - Tmp dir root location: /tmp
+[2026-12-19 20:59:44,708] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py publish "$MODEL" --local']
+[2026-12-19T20:59:44.708+0000] {subprocess.py:88} INFO - Running command: ['/usr/bin/bash', '-c', 'set -e; case "$MODEL" in baseline|forest|dummy) ;; *) exit 2 ;; esac; .venv/bin/python pipeline.py publish "$MODEL" --local']
+[2026-12-19 20:59:44,726] {subprocess.py:99} INFO - Output:
+[2026-12-19T20:59:44.726+0000] {subprocess.py:99} INFO - Output:
+[2026-12-19 20:59:47,374] {subprocess.py:106} INFO - PASS forest
+[2026-12-19T20:59:47.374+0000] {subprocess.py:106} INFO - PASS forest
+[2026-12-19 20:59:47,661] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:47.661+0000] {subprocess.py:110} INFO - Command exited with return code 0
+[2026-12-19T20:59:47.683+0000] {taskinstance.py:349} INFO - ::group::Post task execution logs
+[2026-12-19T20:59:47.683+0000] {taskinstance.py:361} INFO - Marking task as SUCCESS. dag_id=orders, task_id=publish, run_id=manual__2026-01-03T00:00:00+00:00, execution_date=20260103T000000, start_date=, end_date=20261219T205947
+[2026-12-19T20:59:47.710+0000] {dag.py:4410} INFO - [DAG TEST] end task task_id=publish map_index=-1
+[2026-12-19T20:59:47.718+0000] {dagrun.py:854} INFO - Marking run <DagRun orders @ 2026-01-03 00:00:00+00:00: manual__2026-01-03T00:00:00+00:00, state:running, queued_at: None. externally triggered: False> successful
+[2026-12-19T20:59:47.720+0000] {dagrun.py:905} INFO - DagRun Finished: dag_id=orders, execution_date=2026-01-03 00:00:00+00:00, run_id=manual__2026-01-03T00:00:00+00:00, run_start_date=2026-01-03 00:00:00+00:00, run_end_date=2026-12-19 20:59:47.719906+00:00, run_duration=30315587.719906, state=success, external_trigger=False, run_type=manual, data_interval_start=2026-01-03 00:00:00+00:00, data_interval_end=2026-01-03 00:00:00+00:00, dag_hash=None
+manual__2026-01-03T00:00:00+00:00 success {'evaluate': 'success', 'prepare': 'success', 'publish': 'success', 'validate': 'success'}
+{
+  "name": "forest",
+  "f1": 0.6506024096385542,
+  "matrix": [
+    [
+      263,
+      28
+    ],
+    [
+      30,
+      54
+    ]
+  ],
+  "threshold": 0.55,
+  "cases_correct": 17,
+  "commit": "archive-v1",
+  "python": "3.12.10",
+  "sklearn": "1.9.0",
+  "command": "python pipeline.py evaluate forest --local",
+  "features": "ratio-v2",
+  "data": "4cbaff365bdbea029dbb9213f4a8c2ae664aa4c2666ac312dfa29259c649deba",
+  "eval": "2680cdd049cb61d6656d42dd1e77d9cac9da08f8abed7c62d3dd40364fa9d9de",
+  "model_hash": "a18bd31712b3a0ff73e168604481a2031e61faf8326c1066d2714bed0a0bd826",
+  "run_id": null,
+  "path": "work/forest-a18bd31712b3.joblib"
+}
+AIRFLOW OK: forest passed, dummy blocked, forest passed again

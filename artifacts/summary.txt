@@ -1,0 +1,4 @@
+Requests: 27
+Status: {200: 24, 422: 3}
+Median ms: 11.86
+Max ms: 111.18
