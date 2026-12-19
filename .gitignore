@@ -1,0 +1,12 @@
+.venv/
+.env
+__pycache__/
+work/
+*.db
+mlruns/
+mlartifacts/
+*.joblib
+*.log
+
+.idea/
+.vscode/

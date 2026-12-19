@@ -1,0 +1,7 @@
+*
+!*.py
+!requirements.txt
+!work/
+work/*
+!work/release.json
+!work/*.joblib
